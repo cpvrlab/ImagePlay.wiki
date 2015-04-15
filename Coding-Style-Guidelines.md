@@ -78,7 +78,7 @@ class IPLExampleClass
 }
 
 //! The exampleMethod is just an example with a short comment
-void IPLExampleClass::exampleMethod(SLint index)
+void IPLExampleClass::exampleMethod(int index)
 {	
     _index = index;
 }
