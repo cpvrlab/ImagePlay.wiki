@@ -5,7 +5,7 @@ If you are a contributor to the SLProject please follow the following coding sty
  * Everything is in English (names, comments just everything!)
  * Classes belonging to the Image Play Library have the prefix IPL (e.g.: IPLData)
  * Classes belonging to the Image Play application have the prefix IP (e.g.: IPZoomWidget)
- * UI CLasses don't have a prefix (e.g.: MainWindow)
+ * UI Classes don't have a prefix (e.g.: MainWindow)
  * All class headers are within a file of the same name with the extension .h
  * All class implementations are within a file of the same name with the extension .cpp
  * All method names begin with a small letter
