@@ -118,12 +118,122 @@ addOutput("Grayscale Image", IPLData::IMAGE_GRAYSCALE);
 ************************************************************************
 
 **Process properties**
+All variables which can be changed by the user must be added as process property which then automatically generates GUI elements. Changing the GUI elements automatically requests the execution of your algorithm and presents the results to the user.
+
+A process property is a combination of data type and widget type. Use the following methods to add different data types:
+* addProcessPropertyInt
+* addProcessPropertyUnsignedInt
+* addProcessPropertyDouble
+* addProcessPropertyFloat
+* addProcessPropertyBool
+* addProcessPropertyString
+* addProcessPropertyVectorInt
+* addProcessPropertyColor
+* addProcessPropertyPoint
+* getProcessPropertyInt
+* getProcessPropertyUnsignedInt
+* getProcessPropertyDouble
+* getProcessPropertyFloat
+* getProcessPropertyBool
+* getProcessPropertyString
+* getProcessPropertyVectorInt
+* getProcessPropertyColor
+* getProcessPropertyPoint
+
+Use the following widget types to define how the property can be changed by the user:
+* `IPL_WIDGET_HIDDEN`
+* `IPL_WIDGET_CHECKBOXES`
+* `IPL_WIDGET_RADIOBUTTONS`
+* `IPL_WIDGET_COMBOBOX`
+* `IPL_WIDGET_SLIDER`
+* `IPL_WIDGET_SPINNER`
+* `IPL_WIDGET_SLIDER_ODD`
+* `IPL_WIDGET_SLIDER_EVEN`
+* `IPL_WIDGET_TEXTFIELD`
+* `IPL_WIDGET_LABEL`
+* `IPL_WIDGET_TITLE`
+* `IPL_WIDGET_FILE_OPEN`
+* `IPL_WIDGET_FILE_SAVE`
+* `IPL_WIDGET_FOLDER`
+* `IPL_WIDGET_KERNEL`
+* `IPL_WIDGET_BINARY_MORPHOLOGY`
+* `IPL_WIDGET_BINARY_MORPHOLOGY_TRISTATE`
+* `IPL_WIDGET_GRAYSCALE_MORPHOLOGY`
+* `IPL_WIDGET_COLOR_RGB`
+* `IPL_WIDGET_COLOR_HSL`
+* `IPL_WIDGET_COLOR_HSV`
+* `IPL_WIDGET_POINT`
+* `IPL_WIDGET_BUTTON`
 
 ```cpp
 // properties
-addProcessPropertyDouble("factor", "Factor", "", IPL_DOUBLE_SLIDER, 0.2, 0.0, 1.0);
+addProcessPropertyDouble("threshold", "Threshold", "0.0 < threshold < 1.0", 0.5, IPL_WIDGET_SLIDER, 0.0, 1.0);
 ```
 
 ************************************************************************
 
+`destroy()` is called once whenever the process is deleted or the application quits.
+If you have private members which need to be deleted do it here.
+
+```cpp
+delete _result;
+```
+
+************************************************************************
+
+`processInputData()` is called when either the process properties or the input data for your algorithm have changed by user interaction or any preceding process items. This is the place where you do the heavy lifting.
+
+#### Basic concept for image processing algorithms
+
+Delete the previous result data in order to prevent memory leaks and create a new instance for saving your algorithm's result.
+```cpp
+// delete previous result
+delete _result;
+_result = new IPLImage( image->type(), width, height );
+```
+
+Get the process properties which you have defined before in `init()`
+
+```cpp
+// get properties
+float threshold = getProcessPropertyDouble("threshold");
+```
+
+Iterate over image planes (input channels). OpenMP can be used to distribute the processing of each plane to a different thread, which results in much faster processing on muticore CPUs.
+
+```cpp
+#pragma omp parallel for
+for(int planeNr=0; planeNr < nrOfPlanes; planeNr++)
+```
+
+Iterate over pixel rows and columns
+
+```cpp
+for(int y=0; y<height; y++)
+    for(int x=0; x<width; x++)
+```
+
+Access input pixels
+
+```cpp
+input->plane(planeNr)->p(x, y);  // fast, unchecked
+input->plane(planeNr)->cp(x, y); // zero for invalid coordinates
+input->plane(planeNr)->bp(x, y); // extend border mode
+input->plane(planeNr)->wp(x, y); // wrap border mode
+```
+
+Write to output pixels
+
+```cpp
+_result->plane(planeNr)->p(x, y) = value;
+```
+
+Notify the GUI about your progress between 0 and 100%
+
+```cpp
+// progress
+notifyProgressEventHandler(100*progress++/maxProgress);
+```
+
+************************************************************************
 #### 3. Use your plugin in ImagePlay
