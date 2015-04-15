@@ -3,26 +3,22 @@ If you are a contributor to the SLProject please follow the following coding sty
 **Naming Convention**
 
  * Everything is in English (names, comments just everything!)
- * All data type names (classes, structs, typedefs & enums) begin with a big SL
+ * Classes belonging to the Image Play Library have the prefix IPL (e.g.: IPLData)
+ * Classes belonging to the Image Play application have the prefix IP (e.g.: IPZoomWidget)
+ * UI CLasses don't have a prefix (e.g.: MainWindow)
  * All class headers are within a file of the same name with the extension .h
  * All class implementations are within a file of the same name with the extension .cpp
  * All method names begin with a small letter
- * All private member variables begin with an underscore (e.g.: _sceneViewCamera)
+ * All private member variables begin with an underscore (e.g.: _image)
  * All setters have the same name as the member variable without the underscore
  * All getters have the same name as the member variable without the underscore
- * All names use camel case (e.g.: camelCase(), SLSceneView)
+ * All names use camel case (e.g.: processInput(), IPLData)
  * All classes should use initialization lists for non basic types to increase efficency                                         
- * Pointer and referenc symbols are always on the left (Type\* ptr, Type& ref)
+ * Pointer and reference symbols are always on the left (Type\* ptr, Type& ref)
  * When declaring multiple pointers or references always use a new line per variable. Don't do this: Type\* ptr, \*ptr2, \*ptr2;
  * If a variable has a unit append it to the variable name (angleRAD, angleDEG, speedKMH)
  * Try to use short names for variable that are used very often.
  * The std name space is included.
- * Basic types are redefined with typedefs in SL.h (SLint for int etc.)
- * Standard containers typedefed and begin with: 
-   * SLV: typedef std::vector<SLMesh*>  SLVMesh;
-   * SLL: typedef std::list<SLMesh*>  SLLMesh;
-   * SLM: typedef std::map<int, SLMesh*> SLMMesh;
-   * SLQ: typedef std::queue<SLMesh*>  SLQMesh;
 
 **Formatting**
 
@@ -36,7 +32,7 @@ If you are a contributor to the SLProject please follow the following coding sty
  * Short code after if, for or while can be on the same line without braces:
 
 ```c++
-void SLExampleClass::exampleMethod(SLint index, SLfloat speedKMH, SLCamera* camera)
+void IPLExampleClass::exampleMethod(int index)
 {	
     if (index == 1) return;
 
@@ -66,15 +62,15 @@ void SLExampleClass::exampleMethod(SLint index, SLfloat speedKMH, SLCamera* came
    * Comment all methods with a short and/or long comment in the implementation file 
 
 ```c++
-//! The SLExampleClass is just an example for commenting.
+//! The IPLExampleClass is just an example for commenting.
 /*! This example class serves as an example how we use the Doxygen tags
 to comment the different code objects. Classes must use always have a short
 and a long comment.
 */
-class SLExampleClass
+class IPLExampleClass 
 {
     public:
-        void exampleMethode (int index);
+        void exampleMethod (int index);
 
     private:
         int _index;   //!< The index is an example member
@@ -82,7 +78,7 @@ class SLExampleClass
 }
 
 //! The exampleMethod is just an example with a short comment
-void SLExampleClass::exampleMethod(SLint index)
+void IPLExampleClass::exampleMethod(SLint index)
 {	
     _index = index;
 }
