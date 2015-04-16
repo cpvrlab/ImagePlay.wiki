@@ -50,6 +50,12 @@ class TutorialAlgorithmPlugin : public QObject, PluginInterface
 };
 ```
 
+For details on how to implement those methods see:
+* [Plugins: Init](https://github.com/cpvrlab/ImagePlay/wiki/Plugins:-02-Init)
+* [Plugins: Destroy](https://github.com/cpvrlab/ImagePlay/wiki/Plugins:-03-Destroy)
+* [Plugins: Process Input Data](https://github.com/cpvrlab/ImagePlay/wiki/Plugins:-04-Process-Input-Data)
+* [Plugins: Get Result Data](https://github.com/cpvrlab/ImagePlay/wiki/Plugins:-05-Get-Result-Data)
+
 ************************************************************************
 
 #### 3. Use your plugin in ImagePlay
