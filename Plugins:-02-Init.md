@@ -12,9 +12,9 @@ If you have private members which need to be initialized, do it here.
 ************************************************************************
 **Basic settings**
 
-* setClassName: is used to identify the process at runtime
-* setTitle: is presented to the user in ImagePlay, for example in the Process Library
-* setCategory: is used to assign your plugin to one of ImagePlay's categories in the Process Library
+* **setClassName**: is used to identify the process at runtime
+* **setTitle**: is presented to the user in ImagePlay, for example in the Process Library
+* **setCategory**: is used to assign your plugin to one of ImagePlay's categories in the Process Library
  * `CATEGORY_UNDEFINED`
  * `CATEGORY_IO`
  * `CATEGORY_CONVERSIONS`
@@ -28,12 +28,12 @@ If you have private members which need to be initialized, do it here.
  * `CATEGORY_GRADIENTS`
  * `CATEGORY_FOURIER`
  * `CATEGORY_OBJECTS`
-* setOpenCVSupport: define if your process uses OpenCV.
+* **setOpenCVSupport**: define if your process uses OpenCV.
  * `OPENCV_NONE`: the process only provides an own implementation
  * `OPENCV_OPTIONAL`: the user can choose to use either OpenCV or your own implementation
  * `OPENCV_ONLY`: the process only provides a OpenCV implementation
-* setDescription: a short description of your algorithm which will be displayed below the process settings
-* setKeywords: additional keywords which will be used to find your process in the process library when the user types to filter.
+* **setDescription**: a short description of your algorithm which will be displayed below the process settings
+* **setKeywords**: additional keywords which will be used to find your process in the process library when the user types to filter.
 
 ```cpp
 // basic settings
@@ -49,8 +49,8 @@ setKeywords("TutorialAlgorithm");
 
 A process can have multiple inputs and outputs. Add them here to indicate to the user what type of data your algorithm will take and produce. The input name will be presented to the user.
 
-* addInput: Define as many inputs as your algorithms takes. Inputs can only be connected once.
-* addOutput: Define as many output as your algorithms produces. Outputs can only be connected indefinitely.
+* **addInput**: Define as many inputs as your algorithms takes. Inputs can only be connected once.
+* **addOutput**: Define as many output as your algorithms produces. Outputs can only be connected indefinitely.
 
 ```cpp
 // inputs and outputs
@@ -73,15 +73,6 @@ A process property is a combination of data type and widget type. Use the follow
 * addProcessPropertyVectorInt
 * addProcessPropertyColor
 * addProcessPropertyPoint
-* getProcessPropertyInt
-* getProcessPropertyUnsignedInt
-* getProcessPropertyDouble
-* getProcessPropertyFloat
-* getProcessPropertyBool
-* getProcessPropertyString
-* getProcessPropertyVectorInt
-* getProcessPropertyColor
-* getProcessPropertyPoint
 
 Use the following widget types to define how the property can be changed by the user:
 * `IPL_WIDGET_HIDDEN`
