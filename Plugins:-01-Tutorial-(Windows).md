@@ -59,3 +59,10 @@ For details on how to implement those methods see:
 ************************************************************************
 
 #### 3. Use your plugin in ImagePlay
+When compiling, your plugin is automatically copied as '''PluginName.dll``` in the ```/plugins/``` folder.
+
+ImagePlay loads your plugin upon starting and adds it to the Process Library. You can find it either in its assigned category (```setCategory()```) or inside the Plugins tab.
+
+![](https://github.com/cpvrlab/ImagePlay/blob/gh-pages/wiki/Plugin_Tutorial_04.png)
+
+**Warning: dynamic reloading of plugins currently does not work properly. Please close and reopen ImagePlay after recompiling your plugin as of now...**
