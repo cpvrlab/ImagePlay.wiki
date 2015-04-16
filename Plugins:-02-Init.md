@@ -10,8 +10,8 @@ If you have private members which need to be initialized, do it here.
 ```
 
 ************************************************************************
-
 **Basic settings**
+
 * setClassName: is used to identify the process at runtime
 * setTitle: is presented to the user in ImagePlay, for example in the Process Library
 * setCategory: is used to assign your plugin to one of ImagePlay's categories in the Process Library
@@ -45,8 +45,8 @@ setDescription("This algorithm shows how to create a simple plugin");
 setKeywords("TutorialAlgorithm");
 ```
 ************************************************************************
-
 **Inputs and outputs**
+
 A process can have multiple inputs and outputs. Add them here to indicate to the user what type of data your algorithm will take and produce. The input name will be presented to the user.
 
 * addInput: Define as many inputs as your algorithms takes. Inputs can only be connected once.
@@ -59,8 +59,8 @@ addOutput("Grayscale Image", IPLData::IMAGE_GRAYSCALE);
 ```
 
 ************************************************************************
-
 **Process properties**
+
 All variables which can be changed by the user must be added as process property which then automatically generates GUI elements. Changing the GUI elements automatically requests the execution of your algorithm and presents the results to the user.
 
 A process property is a combination of data type and widget type. Use the following methods to add different data types:
