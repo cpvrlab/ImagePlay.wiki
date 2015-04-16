@@ -1,4 +1,3 @@
-### Tutorial (Windows)
 #### 1. Generate plugin files
 Start ImagePlay and select Tools -> Generate Plugin Code
 
