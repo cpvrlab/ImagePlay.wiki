@@ -16,7 +16,7 @@ Your freshly genereted plugin will automatically open in Windows Explorer
 
 #### 2. Write your plugin
 
-Open either the .pro (QtCreator) or the .vcxproj (Visual Studio) project file. A plugin project only contains one header file which will hold your whole plugin implementation.
+Open either the .pro (QtCreator) project file. A plugin project only contains one header file which will hold your whole plugin implementation.
 
 The structure of your plugin file is as follows:
 
