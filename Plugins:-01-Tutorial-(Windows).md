@@ -18,7 +18,7 @@ Your freshly genereted plugin will automatically open in Windows Explorer
 
 #### 2. Write your plugin
 
-Open either the .pro (QtCreator) project file. A plugin project contains the following files:
+Open either the .pro (QtCreator) or .vcjproj (Visual Studio) project file. A plugin project contains the following files:
 * **plugin.cpp** registers your algorithm to the plugin
 * **PluginName.h** header and meta information of your algorithm
 * **PluginName.cpp** implementation of your algorithm
