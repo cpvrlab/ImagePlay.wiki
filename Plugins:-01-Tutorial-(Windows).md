@@ -1,5 +1,7 @@
 #### 1. Generate plugin files
-Start ImagePlay and select Tools -> Generate Plugin Code
+Before starting, make sure that the paths to `/plugin_development/` and `/plugins/` are set correctly and are writable (File -> Settings)
+
+Then select Tools -> Generate Plugin Code
 
 ![](https://github.com/cpvrlab/ImagePlay/blob/gh-pages/wiki/Plugin_Tutorial_01.png)
 ************************************************************************
