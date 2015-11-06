@@ -16,38 +16,35 @@ Your freshly genereted plugin will automatically open in Windows Explorer
 
 #### 2. Write your plugin
 
-Open either the .pro (QtCreator) project file. A plugin project only contains one header file which will hold your whole plugin implementation.
+Open either the .pro (QtCreator) project file. A plugin project contains the following files:
+* **plugin.cpp** registers your algorithm to the plugin
+* **PluginName.h** header and meta information of your algorithm
+* **PluginName.cpp** implementation of your algorithm
 
-The structure of your plugin file is as follows:
+The structure of your plugin implementation file is as follows:
 
 ```cpp
-<HEADER INCLUDES>
-class TutorialAlgorithmPlugin : public QObject, PluginInterface
+#include "PluginName.h"
+
+void PluginName::init()
 {
-    <BASIC PLUGIN FUNCTIONALITY>
-    class TutorialAlgorithm : public IPLClonableProcess<TutorialAlgorithm>
-    {
-        void init()
-        {
-            <CODE FOR INITIALIZING THE PLUGIN PROCESS>
-        }
+	<CODE FOR INITIALIZING THE PLUGIN PROCESS>
+}
 
-        void destroy()
-        {
-            <CODE FOR DEINITIALIZING THE PLUGIN PROCESS>
-        }
+void PluginName::destroy()
+{
+	<CODE FOR DEINITIALIZING THE PLUGIN PROCESS>
+}
 
-        bool processInputData(IPLImage*, int, bool)
-        {
-            <YOUR IMAGE PROCESSING ALGORITHM>
-        }
+bool PluginName::processInputData(IPLImage*, int, bool)
+{
+	<YOUR IMAGE PROCESSING ALGORITHM>
+}
 
-        IPLData* getResultData(int)
-        {
-            <RETURNING YOUR RESULT>
-        }
-    };
-};
+IPLData* PluginName::getResultData(int)
+{
+	<RETURNING YOUR RESULT>
+}
 ```
 
 For details on how to implement those methods see:
@@ -61,8 +58,7 @@ For details on how to implement those methods see:
 #### 3. Use your plugin in ImagePlay
 When compiling, your plugin is automatically copied to ```/plugins/PluginName.dll```.
 
-ImagePlay loads your plugin upon starting and adds it to the Process Library. You can find it either in its assigned category tab or inside the Plugins tab.
-
+In the "Plugin" category of the process library, choose [Reload Plugins].
 ![](https://github.com/cpvrlab/ImagePlay/blob/gh-pages/wiki/Plugin_Tutorial_04.png)
 
-**Warning: dynamic reloading of plugins currently does not work properly. Please close and reopen ImagePlay after recompiling your plugin as of now...**
+**Warning: reloading of plugins can still be unstable, make sure to save your progress regularly...**
