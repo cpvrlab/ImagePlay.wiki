@@ -19,6 +19,14 @@ Run
 Check if `_bin/Release/x64/ImagePlay.app` runs without issues especially missing .dylib files.
 Errors might need to be adressed using `install_name_tool`.
 
+#### DMG
+Create a DMG file which contains `ImagePlay.app` and a link to `/Applications`.
+We use dmgCreator for this task.
+
+Filename: `ImagePlay-{VERSION}.dmg`
+
+Note that Qt's DMG creation tool produces unusable DMG.
+
 # Github
 ## Merge
 Merge `develop` branch to `master` branch.
